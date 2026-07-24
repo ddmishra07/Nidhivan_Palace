@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Guide & Directory - Nidhivan Palace</title>
+  <style>
+    :root{
+      --bg:#F7EEDD;
+      --panel:#FFFBF3;
+      --ink:#2B1B12;
+      --ink-dim:#6B5645;
+      --maroon:#8C2A2F;
+      --marigold:#E8A33D;
+      --border:rgba(43,27,18,0.14);
+      --font-display:'Fraunces', serif;
+      --font-body:'Work Sans', sans-serif;
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{font-family:var(--font-body); background:var(--bg); color:var(--ink); line-height:1.7;}
+    .page{max-width:960px; margin:0 auto; padding:40px 24px 80px;}
+    .card{background:var(--panel); border:1px solid var(--border); border-radius:24px; padding:32px; box-shadow:0 18px 35px -22px rgba(43,27,18,0.25);}
+    h1{font-family:var(--font-display); color:var(--maroon); font-size:32px; margin-bottom:10px;}
+    .intro{color:var(--ink-dim); margin-bottom:24px;}
+    .grid{display:grid; gap:18px; grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .option-btn{background:#fffdf8; border:1px solid var(--border); border-radius:16px; padding:20px; text-align:left; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; box-shadow:0 10px 24px -18px rgba(43,27,18,0.35);}
+    .option-btn:hover{transform:translateY(-2px); box-shadow:0 14px 28px -18px rgba(43,27,18,0.45);}
+    .option-btn h2{font-family:var(--font-display); color:var(--maroon); font-size:20px; margin-bottom:6px;}
+    .option-btn p{color:var(--ink-dim); font-size:15px;}
+    .modal{position:fixed; inset:0; background:rgba(43,27,18,0.55); display:none; align-items:center; justify-content:center; padding:18px; z-index:1000;}
+    .modal.open{display:flex;}
+    .modal-card{background:var(--panel); border:1px solid var(--border); border-radius:24px; width:min(700px, 100%); max-height:85vh; overflow:auto; padding:24px; box-shadow:0 20px 50px rgba(43,27,18,0.25); position:relative;}
+    .modal-close{position:absolute; top:12px; right:12px; border:none; background:var(--maroon); color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:18px;}
+    .modal-content p, .modal-content li{color:var(--ink-dim); font-size:15px;}
+    .modal-content ul{margin: 6px 0 10px 18px;}
+    .lang-switch{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 12px;}
+    .lang-btn{border:1px solid var(--border); background:#fffdf8; color:var(--maroon); padding:4px 8px; border-radius:999px; font-size:12px; cursor:pointer;}
+    .lang-btn.active{background:var(--maroon); color:#fff;}
+    .btn{display:inline-block; margin-top:14px; padding:10px 16px; border-radius:999px; background:var(--maroon); color:#fff; text-decoration:none;}
+    @media (max-width:700px){.grid{grid-template-columns:1fr;}.card{padding:24px;}.modal-card{padding:20px;}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <h1>Local Guide &amp; Directory</h1>
+      <p class="intro">Use the travel information provided here to plan your journey with ease. Whether you're traveling alone or with your family, reaching our hotel is simple and convenient, allowing you to enjoy a relaxing and hassle-free stay from the moment you arrive.</p>
+      <div class="grid">
+        <button class="option-btn" type="button" data-type="reach">
+          <h2>How to Reach</h2>
+          <p>Get directions and route guidance to the property.</p>
+        </button>
+        <button class="option-btn" type="button" data-type="nearby">
+          <h2>Nearby Places</h2>
+          <p>Explore important landmarks and temples near the hotel.</p>
+        </button>
+        <button class="option-btn" type="button" data-type="transport">
+          <h2>Transport Help</h2>
+          <p>Find helpful travel advice from stations and airport.</p>
+        </button>
+        <button class="option-btn" type="button" data-type="contact">
+          <h2>Contact & Support</h2>
+          <p>Reach out through email, phone, or Instagram.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+    </div>
+  </div>
+  <script>
+    const translations = {
+      en: {
+        title: 'How to Reach Us',
+        section1: '1. From Ayodhya Dham Railway Station',
+        section2: '2. From Ayodhya Cantt Railway Station',
+        section3: '3. From Maharishi Valmiki International Airport, Ayodhya Dham',
+        text1: 'Our property is within walking distance from Ayodhya Dham Railway Station.',
+        text2: 'You can also take an e-rickshaw, which typically charges ₹10 per person.',
+        text3: 'From Ayodhya Cantt Railway Station, you can take a bus, auto-rickshaw, or e-rickshaw.',
+        text4: 'The fare is approximately ₹25–₹30 per person.',
+        text5: 'These vehicles will drop you near Shri Ram Hospital.',
+        text6: 'From there, our property is about 200 meters away and can be reached on foot.',
+        text7: 'If you are traveling with senior citizens, wheelchair and e-rickshaw facilities may also be available in the area.',
+        text8: 'From the airport, you can easily find cabs, auto-rickshaws, and e-rickshaws.',
+        text9: 'Cab services are more readily available from the airport.',
+        text10: 'The cab fare to our location is usually around ₹200–₹300, depending on traffic and the service provider.'
+      },
+      hi: {
+        title: 'हम तक कैसे पहुंचें',
+        section1: '1. अयोध्या धाम रेलवे स्टेशन से',
+        section2: '2. अयोध्या कैंट रेलवे स्टेशन से',
+        section3: '3. महारishi वाल्मीकि अंतरराष्ट्रीय हवाई अड्डा, अयोध्या धाम से',
+        text1: 'हमारी संपत्ति अयोध्या धाम रेलवे स्टेशन से पैदल दूरी पर है।',
+        text2: 'आप ई-रिक्शा भी ले सकते हैं, जिसकी कीमत आमतौर पर ₹10 प्रति व्यक्ति होती है।',
+        text3: 'अयोध्या कैंट रेलवे स्टेशन से आप बस, ऑटो-रिक्शा या ई-रिक्शा ले सकते हैं।',
+        text4: 'किराया लगभग ₹25–₹30 प्रति व्यक्ति है।',
+        text5: 'ये वाहन आपको श्री राम अस्पताल के पास छोड़ देंगे।',
+        text6: 'वहां से हमारी संपत्ति लगभग 200 मीटर दूर है और पैदल पहुँचा जा सकता है।',
+        text7: 'अगर आप वरिष्ठ नागरिकों के साथ यात्रा कर रहे हैं, तो क्षेत्र में व्हीलचेयर और ई-रिक्शा सुविधाएँ भी उपलब्ध हो सकती हैं।',
+        text8: 'हवाई अड्डे से आप आसानी से कैब, ऑटो-रिक्शा और ई-रिक्शा पा सकते हैं।',
+        text9: 'हवाई अड्डे से कैब सेवाएँ अधिक आसानी से उपलब्ध हैं।',
+        text10: 'हमारे स्थान तक कैब किराया आमतौर पर यातायात और सेवा प्रदाता के आधार पर लगभग ₹200–₹300 होता है।'
+      },
+      ta: {
+        title: 'எப்படி வருவது',
+        section1: '1. அயோத்தா தாம் ரயில் நிலையத்திலிருந்து',
+        section2: '2. அயோத்தா கான்ட் ரயில் நிலையத்திலிருந்து',
+        section3: '3. மகரிஷி வால்மீகி சர்வதேச விமான நிலையம், அயோத்தா தாம் இருந்து',
+        text1: 'எங்கள் சொத்து அயோத்தா தாம் ரயில் நிலையத்திலிருந்து நடந்து செல்லக்கூடிய தூரத்தில் உள்ளது.',
+        text2: 'நீங்கள் மின்சார ரிக்சாவையும் எடுக்கலாம், இது பொதுவாக ஒரு நபருக்கு ₹10 வசூலிக்கிறது.',
+        text3: 'அயோத்தா கான்ட் ரயில் நிலையத்திலிருந்து நீங்கள் பேருந்து, ஆட்டோ-ராக்சா அல்லது இ-ராக்சா எடுக்கலாம்.',
+        text4: 'கட்டணம் தோராயமாக ஒரு நபருக்கு ₹25–₹30.',
+        text5: 'இந்த வாகனங்கள் உங்களை ஸ்ரீ ராம் மருத்துவமனை அருகே விட்டுச் செல்லும்.',
+        text6: 'அங்கிருந்து எங்கள் சொத்து சுமார் 200 மீட்டர் தொலைவில் உள்ளது மற்றும் நடந்து செல்லலாம்.',
+        text7: 'வயதானவர்களுடன் பயணம் செய்தால், கீசர் நாற்காலி மற்றும் இ-ராக்சா வசதிகளும் அங்கு கிடைக்கலாம்.',
+        text8: 'விமான நிலையத்திலிருந்து நீங்கள் எளிதாக காப், ஆட்டோ-ராக்சா மற்றும் இ-ராக்சாக்களைப் பெறலாம்.',
+        text9: 'விமான நிலையத்திலிருந்து காப் சேவைகள் எளிதாகக் கிடைக்கும்.',
+        text10: 'எங்கள் இடத்திற்கு காப் கட்டணம் பொதுவாக போக்குவரத்து மற்றும் சேவை வழங்குநரின் அடிப்படையில் ₹200–₹300 வரை இருக்கும்.'
+      },
+      te: {
+        title: 'ఎలా చేరుకోవాలి',
+        section1: '1. అయోధ్య దham రైల్వే స్టేషన్ నుండి',
+        section2: '2. అయోధ్య కాంట్ రైల్వే స్టేషన్ నుండి',
+        section3: '3. మహర్షి వాల్మీకి అంతర్జాతీయ విమానాశ్రయం, అయోధ్య దham నుండి',
+        text1: 'మా వసతి అయోధ్య దham రైల్వే స్టేషన్ నుండి నడిచే దూరంలో ఉంది.',
+        text2: 'మీరు ఇ-రిక్షా కూడా తీసుకోవచ్చు, ఇది సాధారణంగా ఒక్కొక్కరికికి ₹10 వసూలు చేస్తుంది.',
+        text3: 'అయోధ్య కాంట్ రైల్వే స్టేషన్ నుండి మీరు బస్సు, ఆటో-రిక్షా లేదా ఇ-రిక్షా తీసుకోవచ్చు.',
+        text4: 'విరామం సుమారు ఒక్కొక్కరికికి ₹25–₹30.',
+        text5: 'ఈ వాహనాలు మీకు శ్రీ రామ్ ఆసుపత్రి సమీపంలో దింపుతాయి.',
+        text6: 'అక్కడి నుంచి మా వసతి సుమారు 200 మీటర్లు దూరంలో ఉంది మరియు పాదచారిగా చేరుకోవచ్చు.',
+        text7: 'మీరు వృద్ధులతో ప్రయాణిస్తుంటే, వైల్‌చేర్ మరియు ఇ-రిక్షా సౌకర్యాలు కూడా అందుబాటులో ఉండవచ్చు.',
+        text8: 'విమానాశ్రయం నుండి మీరు కాబ్, ఆటో-రిక్షాలు మరియు ఇ-రిక్షాలను సులభంగా పొందవచ్చు.',
+        text9: 'విమానాశ్రయం నుండి కాబ్ సేవలు మరింత సులభంగా అందుబాటులో ఉంటాయి.',
+        text10: 'మా స్థలానికి కాబ్ వారం సాధారణంగా ట్రాఫిక్ మరియు సేవా प्रदాత ఆధారంగా ₹200–₹300 వరకు ఉంటుంది.'
+      },
+      bn: {
+        title: 'কীভাবে পৌঁছাবেন',
+        section1: '1. অযোধ্যা ধাম রেলওয়ে স্টেশন থেকে',
+        section2: '2. অযোধ্যা ক্যান্ট রেলওয়ে স্টেশন থেকে',
+        section3: '3. মহর্ষি বাল্মীকি আন্তর্জাতিক বিমানবন্দর, অযোধ্যা ধাম থেকে',
+        text1: 'আমাদের সম্পত্তি অযোধ্যা ধাম রেলওয়ে স্টেশন থেকে হাঁটার দূরত্বে।',
+        text2: 'আপনি একটি ই-রিকশাও নিতে পারেন, যা সাধারণত প্রতি ব্যক্তিতে ₹10 নেয়।',
+        text3: 'অযোধ্যা ক্যান্ট রেলওয়ে স্টেশন থেকে আপনি বাস, অটো-রিকশা বা ই-রিকশা নিতে পারেন।',
+        text4: 'ভাড়া প্রায় প্রতি ব্যক্তিতে ₹25–₹30।',
+        text5: 'এই গাড়িগুলি আপনাকে শ্রী রাম হাসপাতালের কাছে নামিয়ে দেবে।',
+        text6: 'সেখান থেকে আমাদের সম্পত্তি প্রায় 200 মিটার দূরে এবং হাঁটেই পৌঁছানো যায়।',
+        text7: 'আপনি যদি বৃদ্ধ মানুষের সাথে travel করেন, তবে এলাকায় হুইলচেয়ার এবং ই-রিকশা সেবা পাওয়া যেতে পারে।',
+        text8: 'বিমানবন্দর থেকে আপনি সহজেই ক্যাব, অটো-রিকশা এবং ই-রিকশা পেতে পারেন।',
+        text9: 'বিমানবন্দর থেকে ক্যাব পরিষেবা আরও সহজে পাওয়া যায়।',
+        text10: 'আমাদের অবস্থান পর্যন্ত ক্যাব ভাড়া সাধারণত ট্রাফিক এবং পরিষেবা প্রদাতার উপর নির্ভর করে ₹200–₹300 এর মধ্যে হয়।'
+      }
+    };
+
+    const modal = document.getElementById('infoModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+    const optionButtons = document.querySelectorAll('.option-btn');
+
+    function renderContent(type, lang = 'en') {
+      const data = translations[lang];
+      if (type === 'reach') {
+        return `
+          <h2 style="font-family:var(--font-display); color:var(--maroon); margin-bottom:12px;">How to Reach</h2>
+      
+          <p style="margin-bottom:10px;"><strong>Welcome to Nidhivan Palace</strong></p>
+          <p>Use the map below to locate our hotel easily and plan your journey with confidence.</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Nidhivan+Palace+Ayodhya" target="_blank" rel="noopener">Open Google Maps</a>
+        `;
+      }
+      if (type === 'nearby') {
+        return `
+          <h2 style="font-family:var(--font-display); color:var(--maroon); margin-bottom:12px;">Nearby Places</h2>
+          <ul>
+            <li><a href="https://www.google.com/maps/dir/?api=1&origin=Nidhivan+Palace+Ayodhya&destination=Ram+Janmabhoomi+Ayodhya" target="_blank" rel="noopener">Ram Janam Bhumi</a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&origin=Nidhivan+Palace+Ayodhya&destination=Hanuman+Gadhi+Ayodhya" target="_blank" rel="noopener">Hanuman Gadi</a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&origin=Nidhivan+Palace+Ayodhya&destination=Kanak+Bhawan+Ayodhya" target="_blank" rel="noopener">Kanak Bhawan</a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&origin=Nidhivan+Palace+Ayodhya&destination=Dasarath+Mahal+Ayodhya" target="_blank" rel="noopener">Dasrat Mahal</a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&origin=Nidhivan+Palace+Ayodhya&destination=Rampadi+Ayodhya" target="_blank" rel="noopener">Rampadi</a></li>
+          </ul>
+        `;
+      }
+      if (type === 'transport') {
+        return `
+          <h2 style="font-family:var(--font-display); color:var(--maroon); margin-bottom:12px;">Transport Help</h2>
+          <div class="lang-switch">
+            <button class="lang-btn ${lang === 'en' ? 'active' : ''}" type="button" data-lang="en">EN</button>
+            <button class="lang-btn ${lang === 'hi' ? 'active' : ''}" type="button" data-lang="hi">HI</button>
+            <button class="lang-btn ${lang === 'ta' ? 'active' : ''}" type="button" data-lang="ta">TA</button>
+            <button class="lang-btn ${lang === 'te' ? 'active' : ''}" type="button" data-lang="te">TE</button>
+            <button class="lang-btn ${lang === 'bn' ? 'active' : ''}" type="button" data-lang="bn">BN</button>
+          </div>
+          <p><strong>${data.title}</strong></p>
+          <p><strong>${data.section1}</strong></p>
+          <ul><li>${data.text1}</li><li>${data.text2}</li></ul>
+          <p><strong>${data.section2}</strong></p>
+          <ul><li>${data.text3}</li><li>${data.text4}</li><li>${data.text5}</li><li>${data.text6}</li><li>${data.text7}</li></ul>
+          <p><strong>${data.section3}</strong></p>
+          <ul><li>${data.text8}</li><li>${data.text9}</li><li>${data.text10}</li></ul>
+        `;
+      }
+      return `
+        <h2 style="font-family:var(--font-display); color:var(--maroon); margin-bottom:12px;">Contact & Support</h2>
+        <p><strong>Phone:</strong> <a href="tel:+917380839108">+91 73808 39108</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+917985619108">+91 79856 19108</a></p>
+        <p><strong>Email:</strong> <a href="mailto:nidhivanpalace95@gmail.com">nidhivanpalace95@gmail.com</a></p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/nidhivan_palace_" target="_blank" rel="noopener">nidhivan_palace_</a></p>
+      `;
+    }
+
+    let currentType = 'reach';
+    let currentLang = 'en';
+
+    function openModal(type, lang = 'en') {
+      currentType = type;
+      currentLang = lang;
+      modalContent.innerHTML = renderContent(type, lang);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        modalContent.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openModal(currentType, btn.dataset.lang);
+          });
+        });
+      }, 0);
+    }
+
+    function closeModalFn() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    optionButtons.forEach(button => {
+      button.addEventListener('click', () => openModal(button.dataset.type));
+    });
+
+    closeModal.addEventListener('click', closeModalFn);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModalFn();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModalFn();
+    });
+  </script>
+</body>
+</html>
